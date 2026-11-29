@@ -91,7 +91,7 @@ function Generarvaloresperfil(Calculo, Fichaseleccion) {
   return {
     Esperfil: this.Pantalla === 'app' && Estadoactual.Panel === 'perfil',
     Esrecordatorio: this.Pantalla === 'app' && Estadoactual.Panel === 'rem',
-    Cerrarpanel: () => this.Cambiarestado({ Panel: null, Perfildato: '', Ciudadabierta: false }),
+    Cerrarpanel: () => this.Cambiarestado({ Panel: null, Perfildato: '', Ciudadabierta: false, Reportelisto: false }),
     Perfilvolver: Nombrespestanas[this.Pestana] || 'Inicio',
     Perfilavatarclase: Invitado && !Fotosegura && !Partes[0] ? 'is-invitado' : 'is-cuenta',
     Perfilnombremostrar: (Estadoactual.Nombre || '').trim() || (Invitado ? 'Invitado' : 'Sin nombre'),

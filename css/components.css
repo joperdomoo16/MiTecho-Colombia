@@ -98,8 +98,6 @@
 .pestana-registrar { justify-content: flex-end; }
 .pestana-mas { width: 52px; height: 52px; margin-top: -26px; border-radius: 26px; background: var(--ink); color: var(--bg); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); }
 .pestana:focus-visible { outline: 2px solid var(--at); outline-offset: -2px; border-radius: 14px; }
-.barra-anuncio { height: var(--alto-banner, var(--alto-anuncio, 0px)); }
-.con-anuncio .barra-anuncio { border-top: 1px solid var(--ln); }
 
 /* 5. Contenedores de formulario, desplazamiento y controles auxiliares (.m*) */
 .mt-scroll::-webkit-scrollbar { display: none; }

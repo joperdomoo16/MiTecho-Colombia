@@ -50,18 +50,7 @@ function Generarvaloressimulador(Calculo, Configuracion, Seleccion, Fichaselecci
   const Formactual = Estadoactual.Formulario;
   const Formularioganancia = Formactual.Monto / Calculo.N * Calculo.Tope * Calculo.Factor / Financiacionactiva;
 
-  const Alternarpareja = async () => {
-    if (!Estadoactual.Desbloqueadopareja) {
-      this.Aviso('Mira 1 video corto para desbloquear la simulación en pareja…');
-      const Resultado = typeof Verrecompensa === 'function' ? await Verrecompensa() : { ok: true };
-      if (Resultado && Resultado.ok) {
-        this.Cambiarestado({ Desbloqueadopareja: true, Pareja: true });
-        this.Aviso('Simulación en pareja desbloqueada.');
-      } else {
-        this.Aviso(Resultado && Resultado.error ? Resultado.error : 'No se pudo cargar el video. Intenta de nuevo.');
-      }
-      return;
-    }
+  const Alternarpareja = () => {
     this.Cambiarestado({ Pareja: !Estadoactual.Pareja });
   };
 
@@ -177,15 +166,6 @@ function Generarvaloressimulador(Calculo, Configuracion, Seleccion, Fichaselecci
     Financiacionetiqueta: '÷ ' + Math.round(Financiacionactiva * 100) + '% VIVIENDA',
     Preciotexto: Formatoenteropesos(Calculo.Preciotecho),
     Cuotamensual: Formatoenteropesos(Cuota),
-    Bloqueado: !Estadoactual.Desbloqueado,
-    Desbloquearetiqueta: Estadoactual.Desbloqueando ? 'Cargando el video…' : 'Ver un video corto para abrirlo',
-    Desbloquear: async () => {
-      if (Estadoactual.Desbloqueando) return;
-      this.Cambiarestado({ Desbloqueando: true });
-      const Resultado = typeof Verrecompensa === 'function' ? await Verrecompensa() : { ok: true };
-      this.Cambiarestado({ Desbloqueado: Boolean(Resultado.ok), Desbloqueando: false });
-      if (!Resultado.ok) this.Aviso(Resultado.error);
-    },
     Cuotainicialtitulo: 'Cuota inicial ' + Math.round((1 - Financiacionactiva) * 100) + '% + gastos',
     Cuotainicialtexto: Formatoenteropesos(Calculo.Cuotainicialtecho),
     Gastosetiqueta: Configuracion.Glosario,
@@ -267,7 +247,6 @@ function Valoresresultadosimulador(Calculo, Seleccion, Fuenteactual, Alternarpar
   const Plazo = Calculo.Plazo || Estadoactual.Plazoelegido;
   const Esleasing = Estadoactual.Modalidadelegida === 'leasing';
   const Esuvr = Estadoactual.Tasatipo === 'uvr' && !Esleasing && Calculo.Entidadclave !== 'caja';
-  const Faltanpdf = Math.max(1, 3 - Number(Estadoactual.Anunciospdf || 0));
 
   let Simingresonota = 'Es el valor que elegiste con la barra. Da clic en un botón para volver a tu promedio o a tu perfil.';
   if (Fuenteactual === 'perfil') {
@@ -354,7 +333,6 @@ function Valoresresultadosimulador(Calculo, Seleccion, Fuenteactual, Alternarpar
     Simtasatexto: Formatoporcentaje(Calculo.Tasaanual) + (Esuvr ? ' + UVR' : ' E.A.'),
     Simtotalvisible: !Esuvr && !Esleasing && Cuota > 0,
     Simtotalpagar: '$' + Formatomillones(Cuota * Plazo * 12) + ' M',
-    Simcomparar: Boolean(Estadoactual.Desbloqueado),
     Abrirtasassimulador: () => this.Cambiarestado({ Panel: 'tasas' }),
     Simfaltarotulo: Calculo.Faltatecho > 0 ? 'Te falta' : 'Cuota inicial cubierta',
     Simfaltaclase: Calculo.Faltatecho > 0 ? 'is-alerta' : '',
@@ -363,7 +341,7 @@ function Valoresresultadosimulador(Calculo, Seleccion, Fuenteactual, Alternarpar
     Financiargastosimpacto: !Esleasing && Estadoactual.Financiargastos && Financiargastosfilas.length > 0,
     Financiargastosfilas,
     Financiargastosclase: Estadoactual.Financiargastos ? 'is-activo' : '',
-    Simpdfvisible: !Estadoactual.Desbloqueadopdf,
-    Simpdfnota: 'Gratis: antes verás ' + (Faltanpdf === 1 ? '1 video corto.' : Faltanpdf + ' videos cortos.')
+    Simpdfvisible: !Estadoactual.Pro,
+    Simpdfnota: 'Gratis: antes verás 1 video corto.'
   };
 }

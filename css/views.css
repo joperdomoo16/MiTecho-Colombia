@@ -147,7 +147,6 @@
 .sim-falta-rotulo { flex: 1 1 auto; min-width: 0; font: 700 17px 'Familjen Grotesk', sans-serif; color: var(--ink); }
 .sim-falta-valor { flex: 0 0 auto; font: 700 22px 'Familjen Grotesk', sans-serif; color: var(--at); white-space: nowrap; text-align: right; }
 .sim-falta-valor.is-alerta { color: var(--warn-t); }
-.sim-candado { display: flex; flex-direction: column; gap: 10px; padding: 14px 0 6px; }
 .sim-uvr { display: flex; flex-direction: column; }
 .sim-detalle .sim-grupo { padding-top: 12px; }
 .sim-detalle .interruptor-fila { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--ln); }
@@ -403,9 +402,7 @@ button.plan-paso:focus-visible { outline: 2px solid var(--at); outline-offset: 3
 .bancos-fichas { display: flex; flex-wrap: wrap; gap: 8px; }
 .bancos-ficha { min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--ln); background: transparent; color: var(--ink); font: 600 14px 'Hanken Grotesk', sans-serif; cursor: pointer; }
 .bancos-ficha.is-activa { background: var(--sel); border-color: var(--sel); color: var(--sel-t); }
-.bancos-candado .boton-primario { margin-top: 4px; }
 .bancos-contenido { display: flex; flex-direction: column; gap: 14px; }
-.bancos-contenido.is-bloqueado { filter: blur(6px); pointer-events: none; user-select: none; }
 .bancos-idea { display: flex; gap: 12px; padding: 14px 16px; border-radius: 18px; background: var(--soft-ac); color: var(--ink); }
 .bancos-idea svg { flex: none; }
 .bancos-idea p { margin: 0; font: 400 14px/1.5 'Hanken Grotesk', sans-serif; }

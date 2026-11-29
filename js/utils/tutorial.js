@@ -47,7 +47,7 @@ function Recorridoactual(Componente) {
 
   let Seccion = '';
   if (Estado.Panel === 'tasas') {
-    if (Estado.Pro || Estado.Desbloqueadotasas) Seccion = 'tasas';
+    Seccion = 'tasas';
   } else if (!Estado.Panel) {
     if (!(Componente.Pestana === 'simulador' && Estado.Simuladorpaso === 'result')) {
       Seccion = Componente.Pestana;

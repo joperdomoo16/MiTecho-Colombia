@@ -78,26 +78,20 @@ function Eliminardeudaactiva(Identificador) {
 }
 
 async function Desbloquearygenerarpdf() {
-  if (this.Estadocomponente.Desbloqueadopdf) {
+  if (this.Estadocomponente.Descargandopdf) return;
+  if (this.Estadocomponente.Pro) {
     this.Cambiarestado({ Reportelisto: true });
     Generarcertificadopdf(this.Estadocomponente, this.Calcular(), Mensaje => this.Aviso(Mensaje));
     return;
   }
-  const Vistos = Number(this.Estadocomponente.Anunciospdf || 0);
-  this.Aviso('Para descargar el reporte en PDF debes ver 3 videos cortos (llevas ' + Vistos + '/3). Cargando video…');
+  this.Cambiarestado({ Descargandopdf: true });
+  this.Aviso('Cargando video corto para descargar tu reporte…');
   const Resultado = typeof Verrecompensa === 'function' ? await Verrecompensa() : { ok: true };
   if (Resultado && Resultado.ok) {
-    const Nuevoconteo = Vistos + 1;
-    if (Nuevoconteo >= 3) {
-      this.Cambiarestado({ Desbloqueadopdf: true, Anunciospdf: 3, Reportelisto: true });
-      this.Aviso('Descarga de PDF desbloqueada.');
-      Generarcertificadopdf(this.Estadocomponente, this.Calcular(), Mensaje => this.Aviso(Mensaje));
-    } else {
-      const Faltan = 3 - Nuevoconteo;
-      this.Cambiarestado({ Anunciospdf: Nuevoconteo });
-      this.Aviso('Video ' + Nuevoconteo + ' de 3 completado. Mira ' + Faltan + (Faltan === 1 ? ' video más' : ' videos más') + ' para descargar el PDF.');
-    }
+    this.Cambiarestado({ Descargandopdf: false, Reportelisto: true });
+    Generarcertificadopdf(this.Estadocomponente, this.Calcular(), Mensaje => this.Aviso(Mensaje));
   } else {
+    this.Cambiarestado({ Descargandopdf: false });
     this.Aviso(Resultado && Resultado.error ? Resultado.error : 'No se pudo cargar el video. Intenta de nuevo.');
   }
 }

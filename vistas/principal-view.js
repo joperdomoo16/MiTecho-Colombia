@@ -18,7 +18,6 @@ const Plantillaprincipal = Plantillainicio
             <button type="button" class="pestana {{ Pestanaclase.simulador }}" al-clic="{{ Pestanair.simulador }}" aria-current="{{ Pestanaactual.simulador }}"><span class="pestana-icono"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"></path><circle cx="15" cy="6" r="2"></circle><circle cx="9" cy="12" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg></span><span class="pestana-texto">Simular</span></button>
             <button type="button" class="pestana {{ Pestanaclase.ingresos }}" al-clic="{{ Pestanair.ingresos }}" aria-current="{{ Pestanaactual.ingresos }}"><span class="pestana-icono"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V4M7 4 3.5 7.5M7 4l3.5 3.5M17 4v16M17 20l-3.5-3.5M17 20l3.5-3.5"></path></svg></span><span class="pestana-texto">Movimientos</span></button>
           </nav>
-          <div class="barra-anuncio" aria-hidden="true"></div>
         </div>
       </mt-if>
 `;

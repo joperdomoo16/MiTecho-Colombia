@@ -28,8 +28,6 @@ function Leertasaescrita(Texto) {
 
 function Generarvalorestasas(Calculo, Seleccion) {
   const Estadoactual = this.Estadocomponente;
-  const Desbloqueadotasas = Boolean(Estadoactual.Desbloqueadotasas || Estadoactual.Pro);
-  const Anunciosvistos = Number(Estadoactual.Anunciostasas || 0);
   const Disponibles = Productostasas.filter(Clave => Entidadesdelproducto(Clave).Entidades.length);
   const Elegido = Estadoactual.Tasasproducto && Disponibles.includes(Estadoactual.Tasasproducto)
     ? Estadoactual.Tasasproducto : Productosimulador(Estadoactual.Modalidadelegida, Estadoactual.Tasatipo);
@@ -57,31 +55,8 @@ function Generarvalorestasas(Calculo, Seleccion) {
     Tasasdisponibles: Disponibles.length > 0,
     Tasassindatos: Disponibles.length === 0,
     Tasasfuente: Datos.Hasta ? 'Superintendencia Financiera · del ' + Datos.Desde + ' al ' + Datos.Hasta : 'Superintendencia Financiera',
-    // Si no ha visto los 3 videos, se ve la lista difuminada con el botón para ver videos
-    Tasassinpro: !Desbloqueadotasas && Disponibles.length > 0,
-    Tasasanunciosprogreso: 'Llevas ' + Anunciosvistos + ' de 3 videos vistos',
-    Tasasbotontexto: Anunciosvistos > 0 ? ('Ver video (' + (Anunciosvistos + 1) + '/3)') : 'Ver video para desbloquear (1/3)',
-    Desbloqueartasas: async () => {
-      this.Aviso('Cargando video…');
-      const Resultado = typeof Verrecompensa === 'function' ? await Verrecompensa() : { ok: true };
-      if (Resultado && Resultado.ok) {
-        const Nuevocount = Anunciosvistos + 1;
-        if (Nuevocount >= 3) {
-          this.Cambiarestado({ Desbloqueadotasas: true, Anunciostasas: 3 });
-          this.Aviso('¡Tasas por banco desbloqueadas con éxito!');
-        } else {
-          const Faltan = 3 - Nuevocount;
-          this.Cambiarestado({ Anunciostasas: Nuevocount });
-          this.Aviso('Video ' + Nuevocount + ' de 3 completado. Mira ' + Faltan + (Faltan === 1 ? ' video más' : ' videos más') + ' para desbloquear.');
-        }
-      } else {
-        this.Aviso(Resultado && Resultado.error ? Resultado.error : 'No se pudo cargar el video. Intenta de nuevo.');
-      }
-    },
     Tasasvolver: Nombrespestanas[this.Pestana] || 'Volver',
     Tasasguia: Credito > 0 ? 'Para un préstamo de $' + Formatomillones(Credito) + ' M a ' + Math.round(Calculo.Plazo) + ' años, así cambia tu cuota según la tasa de cada entidad.' : 'Completa tus ingresos en tu perfil financiero para calcular tu cuota con cada entidad.',
-    Tasasbloqueado: !Desbloqueadotasas,
-    Tasasbloqueoclase: Desbloqueadotasas ? '' : 'is-bloqueado',
     Tasasdiferenciavisible: Credito > 0 && Masalta - Masbaja >= 1000,
     Tasasdiferenciames: Formatoenteropesos(Masalta - Masbaja),
     Tasasdiferenciatotal: '$' + Formatomillones((Masalta - Masbaja) * Meses) + ' M',

@@ -89,8 +89,7 @@ const Camposalmacenados = [
   'Egresosregistrados', 'Efectivoanterior', 'Nombre', 'Edad', 'Ciudad', 'Ahorro', 'Ahorromes', 'Meta',
   'Caja', 'Cajanombre', 'Sisben', 'Recordatorios', 'Ofertasciudades', 'Promediomeses', 'Flexibleporcentaje', 'Topeconservador', 'Opcioncompra',
   'Entidad', 'Objetivousuario', 'Sisbengrupo', 'Pro', 'Cuotainicialplazo', 'Contactosenviados',
-  'Correo', 'Invitado', 'Autorizacionversion', 'Autorizacionfecha', 'Fuenteingreso', 'Diasregistrados', 'Tutorialvisto', 'Consejosvistos', 'Parejaingreso', 'Parejadeudas', 'Parejanombre', 'Parejaahorro', 'Parejaactividad', 'Metodoingreso', 'Infoentidad', 'Avatarimagen', 'Financiargastos', 'Ingresovista', 'Registrotipo', 'Simuladorpaso',
-  'Desbloqueado', 'Desbloqueadopareja', 'Desbloqueadotasas', 'Anunciostasas', 'Desbloqueadopdf', 'Anunciospdf'
+  'Correo', 'Invitado', 'Autorizacionversion', 'Autorizacionfecha', 'Fuenteingreso', 'Diasregistrados', 'Tutorialvisto', 'Consejosvistos', 'Parejaingreso', 'Parejadeudas', 'Parejanombre', 'Parejaahorro', 'Parejaactividad', 'Metodoingreso', 'Infoentidad', 'Avatarimagen', 'Financiargastos', 'Ingresovista', 'Registrotipo', 'Simuladorpaso'
 ];
 
 // Quita caracteres de control y recorta el largo antes de guardar cualquier texto del usuario

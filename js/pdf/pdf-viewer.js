@@ -5,14 +5,13 @@ function Cerrarvisorcertificado() {
   const Visor = document.getElementById('mt-pdf-viewer');
   if (!Visor || Visor.style.display === 'none') return false;
   Visor.style.display = 'none';
-  if (typeof Sincronizarbanner === 'function') Sincronizarbanner('ver');
   return true;
 }
 
 function Generarcertificadopdf(Estadoactual, Calculo, Funcionaviso) {
   const Contenidohtml = Construircertificadohtml(Estadoactual, Calculo);
 
-  if (typeof document === 'undefined') {
+  if (typeof document === 'undefined' || typeof document.createElement !== 'function') {
     if (Funcionaviso) Funcionaviso('Generación en entorno sin pantalla.');
     return Contenidohtml;
   }
@@ -73,7 +72,6 @@ function Generarcertificadopdf(Estadoactual, Calculo, Funcionaviso) {
   Visor.appendChild(Cabecera);
   Visor.appendChild(Marco);
   Visor.style.display = 'flex';
-  if (typeof Sincronizarbanner === 'function') Sincronizarbanner('nada');
 
   Botoncerrar.onclick = () => { Cerrarvisorcertificado(); };
   Botonimprimir.onclick = () => {

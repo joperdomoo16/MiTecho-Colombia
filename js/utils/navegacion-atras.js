@@ -64,7 +64,7 @@ function Volverlugaranterior() {
   if (!Pila.length) return false;
   const Destino = Pila.pop();
   const [Pestana, Paso, Panel] = Destino.split('|');
-  const Cambios = { Pestana, Panel: Panel || null, Menu: false };
+  const Cambios = { Pestana, Panel: Panel || null, Menu: false, Reportelisto: false };
   // Al salir del simulador hacia atrás, la próxima vez que se abra empieza en el formulario
   if (Paso) Cambios.Simuladorpaso = Paso;
   else if (this.Pestana === 'simulador') Cambios.Simuladorpaso = 'form';
@@ -126,7 +126,7 @@ function Manejaratras() {
   if (this.Pantalla === 'app' && Volverlugaranterior.call(this)) return;
 
   if (Estado.Panel && this.Pantalla === 'app') {
-    this.Cambiarestado({ Panel: null });
+    this.Cambiarestado({ Panel: null, Reportelisto: false });
     return;
   }
 

@@ -11,10 +11,7 @@ const Plantillatasas = `
             <mt-if value="{{ Tasassindatos }}"><p class="texto-pequeno">Aún no tenemos las tasas de la Superintendencia en este celular. Conéctate a internet y vuelve a abrir esta sección.</p></mt-if>
             <mt-if value="{{ Tasasdisponibles }}">
               <div class="bancos-grupo"><span id="bancos-producto" class="bancos-rotulo">Tipo de crédito</span><div class="bancos-fichas" role="group" aria-labelledby="bancos-producto"><mt-for list="{{ Tasasproductos }}" as="Producto"><button type="button" class="bancos-ficha {{ Producto.Clase }}" aria-pressed="{{ Producto.Activo }}" al-clic="{{ Producto.Alclic }}">{{ Producto.Etiqueta }}</button></mt-for></div></div>
-              <mt-if value="{{ Tasassinpro }}">
-                <section class="tarjeta bancos-candado"><h2 class="titulo-tarjeta">Compara tu cuota en cada banco</h2><p class="texto-pequeno">Con los datos de la Superintendencia Financiera. Mira 3 videos cortos para abrir la comparación; queda abierta desde ese momento.</p><span class="texto-pequeno texto-tinta">{{ Tasasanunciosprogreso }}</span><button type="button" class="boton-primario" al-clic="{{ Desbloqueartasas }}">{{ Tasasbotontexto }}</button></section>
-              </mt-if>
-              <div class="bancos-contenido {{ Tasasbloqueoclase }}" aria-hidden="{{ Tasasbloqueado }}" inert="{{ Tasasbloqueado }}">
+              <div class="bancos-contenido">
                 <mt-if value="{{ Tasasdiferenciavisible }}"><div class="bancos-idea"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg><p>Entre la tasa más baja y la más alta hay <b>{{ Tasasdiferenciames }} al mes</b> de diferencia. En {{ Tasasanios }} años son <b>{{ Tasasdiferenciatotal }}</b>.</p></div></mt-if>
                 <p class="texto-pequeno">{{ Tasasorden }}</p>
                 <ol class="bancos-lista" aria-label="Entidades ordenadas de menor a mayor cuota">

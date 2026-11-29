@@ -84,22 +84,8 @@ class Aplicacionmitecho extends Componentebase {
     this.Cambiarestado({ Pro: Boolean(Resultado.datos.pro), Autorizacionversion: String(Resultado.datos.autorizacion || '') });
   }
 
-  Actualizaranuncios() {
-    if (typeof Sincronizarbanner !== 'function') return;
-    const Estado = this.Estadocomponente;
-    const Autorizado = typeof Versionpolitica === 'undefined' || Estado.Autorizacionversion === Versionpolitica;
-    const Ventanaencima = Boolean(
-      Estado.Hoja || Estado.Soporteabierto || Estado.Eliminacionabierta || Estado.Menu ||
-      Estado.Tipoviviendaabierto || Estado.Calculoabierto || Estado.Vinculacionpendiente ||
-      Estado.Perfildato || Estado.Avisoinvitado
-    );
-    const Modoventana = Ventanaencima ? 'reservar' : 'ver';
-    Sincronizarbanner(Boolean(Estado.Ingresado && this.Pantalla === 'app' && !Estado.Pro && Autorizado && Estado.Tutorialvisto && !Recorridoactual(this)) ? Modoventana : 'nada');
-  }
-
   Alactualizar() {
     this.Aplicartema();
-    this.Actualizaranuncios();
     Registrarnavegacion.call(this);
     Sincronizarefectivonativo(this);
     clearTimeout(this.Temporizadorguardado);

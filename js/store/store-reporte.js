@@ -16,18 +16,14 @@ function Generarvaloresreporte(Calculo) {
   const Volvertexto = this.Pestana === 'simulador' && Estadoactual.Simuladorpaso === 'result'
     ? 'Tu resultado' : (Nombrespestanas[this.Pestana] || 'Tu resultado');
 
-  const Vistos = Number(Estadoactual.Anunciospdf || 0);
-  const Faltan = Math.max(0, 3 - Vistos);
-  const Desbloqueado = Boolean(Estadoactual.Desbloqueadopdf);
-  let Botontexto = 'Ver un video corto y descargar';
-  if (Desbloqueado) {
-    Botontexto = 'Descargar reporte en PDF';
-  } else if (Vistos > 0) {
-    Botontexto = 'Ver un video corto y descargar (' + (Vistos + 1) + '/3)';
-  }
-  const Pienota = Desbloqueado
+  const Espro = Boolean(Estadoactual.Pro);
+  const Cargando = Boolean(Estadoactual.Descargandopdf);
+  const Botontexto = Cargando
+    ? 'Cargando video…'
+    : (Espro ? 'Descargar reporte en PDF' : 'Ver un video corto y descargar');
+  const Pienota = Espro
     ? 'Se abrirá la vista previa para guardarlo en PDF o imprimirlo.'
-    : 'Es gratis: lo pagan los anuncios. Faltan ' + Faltan + (Faltan === 1 ? ' video corto' : ' videos cortos') + ' (si no hay video disponible, igual se descarga).';
+    : 'Es gratis: solo ves 1 video corto cada vez que descargas tu reporte.';
 
   return {
     Esreporte: true,
@@ -36,8 +32,8 @@ function Generarvaloresreporte(Calculo) {
     Reporteperfilresumen: Partes.join(' · '),
     Reporteinicio: !Estadoactual.Reportelisto,
     Reportelisto: Boolean(Estadoactual.Reportelisto),
-    Reportemuestravideo: !Desbloqueado,
-    Reportedesbloqueado: Desbloqueado,
+    Reportemuestravideo: !Espro,
+    Reportedesbloqueado: Espro,
     Reportebotontexto: Botontexto,
     Reportepienota: Pienota,
     Acciondescargarreporte: () => this.Generarpdf(),

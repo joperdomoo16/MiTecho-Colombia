@@ -118,12 +118,12 @@ html, body, .m1, .m1 *, #mt-pdf-viewer, #mt-pdf-viewer * { -webkit-user-select: 
 .mc { width: 70%; height: 100%; background: currentColor; border-radius: 1px; }
 .md { position: absolute; top: 54px; left: 0; right: 0; bottom: 0; z-index: 25; background: linear-gradient(180deg, #1E345B 0%, #0B1A39 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; padding-bottom: 60px; box-sizing: border-box; }
 
-/* 4. Adaptación a pantalla completa móvil, áreas seguras y espacio de anuncios */
+/* 4. Adaptación a pantalla completa móvil y áreas seguras */
 @media (max-width: 960px), (max-height: 600px), (hover: none) and (pointer: coarse) {
   :root {
     --sat-eff: max(var(--sat, 0px), env(safe-area-inset-top, 0px));
     --sab-base: max(var(--sab, 0px), env(safe-area-inset-bottom, 0px));
-    --sab-eff: calc(var(--sab-base) + var(--alto-banner, var(--alto-anuncio, 0px)));
+    --sab-eff: var(--sab-base);
     --sal-eff: max(var(--sal, 0px), env(safe-area-inset-left, 0px));
     --sar-eff: max(var(--sar, 0px), env(safe-area-inset-right, 0px));
   }
@@ -164,7 +164,6 @@ html, body, .m1, .m1 *, #mt-pdf-viewer, #mt-pdf-viewer * { -webkit-user-select: 
   .m76 { padding: calc(var(--sat-eff) + 6px) max(14px, calc(var(--sar-eff) + 14px)) 6px max(20px, calc(var(--sal-eff) + 20px)) !important; }
   .m33 { font-size: clamp(68px, 22vw, 104px) !important; }
   .barra-inferior { padding-bottom: var(--sab-base); }
-  .con-anuncio .m3::after { border-top: 1px solid var(--ln); }
   .mt-sheet { padding: 10px max(18px, calc(var(--sar-eff) + 18px)) calc(var(--sab-eff) + 20px) max(18px, calc(var(--sal-eff) + 18px)) !important; max-height: 88dvh !important; overflow-y: auto !important; box-sizing: border-box !important; max-width: 600px !important; margin: 0 auto !important; }
   .hoja.mt-sheet { padding-left: max(20px, calc(var(--sal-eff) + 20px)) !important; padding-right: max(20px, calc(var(--sar-eff) + 20px)) !important; }
 }
